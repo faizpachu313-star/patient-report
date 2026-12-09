@@ -1,6 +1,6 @@
 """Radiology rows with no bill: fill with the AVERAGE price of the same service (user permission,
 9 Dec 2026: "fill with average price ... for radiology services only"). Averages are frozen at the
-time of filling and every filled cell is marked as an estimate in its note. Only blank cells.
+time of filling and no note is put on the cell (user, 9 Dec 2026); the record of which cells were filled stays here. Only blank cells.
 
 Run after add_radiology_bills_*:  python scripts/add_radiology_estimates.py <master.xlsx>
 """
@@ -39,9 +39,7 @@ def fill_physio(wb):
         if c.value is None:
             c.value = amt
             c.number_format = "#,##0.00"
-            c.comment = Comment("ESTIMATE - average of 24 billed physio-only visits on file (111-270); filled "
-                                "with average price by user permission (9 Dec 2026). Replace with the real "
-                                "bill when available.", "Claude")
+            c.comment = None  # user: no estimate label in the workbook
 
 
 def main(path):
@@ -57,8 +55,7 @@ def main(path):
         if c.value is None:
             c.value = amt
             c.number_format = "#,##0.00"
-            c.comment = Comment(f"ESTIMATE - {basis}; filled with average price by user permission "
-                                f"(9 Dec 2026). Replace with the real bill when available.", "Claude")
+            c.comment = None  # user: no estimate label in the workbook
     fill_physio(wb)
     wb.save(path)
     print("average estimates: radiology", len(ESTIMATES), "| physio", len(PHYSIO_ESTIMATES))

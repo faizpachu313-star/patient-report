@@ -67,7 +67,8 @@ style (zebra banding, text dates, portrait pages).
 
 - User permission (9 Dec 2026), RADIOLOGY ONLY: a radiology scan with no bill may be filled with the
   AVERAGE price of the same service on file (prices differ only slightly). Freeze the value in
-  `scripts/add_radiology_estimates.py`, mark the cell note "ESTIMATE", tell the user, and replace it
+  `scripts/add_radiology_estimates.py`, do NOT put any "estimate" note on the cell (user does
+  not want it in the workbook; the list in the script is the record), and replace the value
   when the real bill arrives. Extended the same day to PHYSIO-ONLY visits (average of billed
   physio-only visits). Never for other visits/consultations.
 
