@@ -274,8 +274,48 @@ RADIOLOGY = {
         ('30.09.2026', 'TVIP01024882', None, 'US RETRO', None, 'Patient name not given in the source file (Faiz_Patient_Data_September-2026).'),
         ('30.09.2026', 'TVIP01023036', 'Ranjana Majhi', 'US PREGNANT', None),
     ],
-    # No radiology data received yet -> blank fill-in rows
-    "Nov-2026": [],
+    # Nov 2026 radiology lists: Tarmeem 2,372 + Spectrum 3,673 + Out-patient 10,241 = 16,286
+    "Nov-2026": [
+        ('28.11.2026', 'TVIP01032212', 'HASNA AL NUAIMI', 'MRI CRV C-', 795, 'Nov 2026 Tarmeem radiology list.'),
+        ('28.11.2026', 'TVIP00023634', 'SALWA SALEM SAEED ABDULLA ALSAEDI', 'MRI CRV C-', 795, 'Nov 2026 Tarmeem radiology list.'),
+        ('30.11.2026', 'TVIP01032541', 'WILLESTER PORTUGAL', 'MRI LUMBS', 782, 'Nov 2026 Tarmeem radiology list.'),
+        ('08.11.2026', 'TVIP01029803', 'MUFARIQ SHAH ABDULLAH SHAH', 'CT SCAN', 459, 'Nov 2026 Spectrum radiology list.'),
+        ('12.11.2026', 'TVIP01030363', 'PRATIGYA KHAKUREL', 'MRI THORACIC', 796, 'Nov 2026 Spectrum radiology list.'),
+        ('14.11.2026', 'TVIP01030558', 'MOHSIN ALI MUHAMMAD AKRAM', 'MRI LMBR C-', 782, 'Nov 2026 Spectrum radiology list.'),
+        ('27.11.2026', 'TVIP01032167', 'MANPREET SINGH MUKHTAR SINGH', 'MRI', 854, 'Nov 2026 Spectrum radiology list.'),
+        ('28.11.2026', 'TVIP00890645', 'SOMON MIAH BADSHA MIAH', 'MRI LMBR C-', 782, 'Nov 2026 Spectrum radiology list.'),
+        ('01.11.2026', 'TVIP01020834', 'AJNA NIZAR NIZAR S J', 'US PREGNANT', 390, 'Nov 2026 Out-patient radiology list.'),
+        ('01.11.2026', 'TVIP01028708', 'TARANNUM YASMIN', 'US PREGNANT', 390, "Nov 2026 Out-patient radiology list. Name cut off in source ('TARANNUM YASMIN MOHAMMAD ZAHUR AL'): first + second name kept."),
+        ('01.11.2026', 'TVIP01028717', 'JAVERIA SARWAR REHAN AKRAM', 'US PREGNANT', 390, 'Nov 2026 Out-patient radiology list.'),
+        ('03.11.2026', 'TVIP00168191', 'HUDA ABDULLA SALEH SULTAN ALBLOOSHI', 'US ABD', 290, 'Nov 2026 Out-patient radiology list.'),
+        ('03.11.2026', 'TVIP01029200', 'ASMA FAZAL HANAN', 'US PREGNANT', 390, 'Nov 2026 Out-patient radiology list.'),
+        ('04.11.2026', 'TVIP01029363', 'ABRARA SULTANA MD MASUDUR RAHMAN', 'US BREAST', 200, 'Nov 2026 Out-patient radiology list.'),
+        ('04.11.2026', 'TVIP01002124', 'JANNATUL FERDUS GURA NABI', 'US BREAST', 200, 'Nov 2026 Out-patient radiology list.'),
+        ('04.11.2026', 'TVIP00545241', 'FATIMA MOHAMMED SALEM ABDULLA ALDEREI', 'US BREAST (2)', 460, 'Nov 2026 Out-patient radiology list.'),
+        ('04.11.2026', 'TVIP01022562', 'SUMAIYA MOHAMMED YASIR HAMZA', 'US PREGNANT', 390, 'Nov 2026 Out-patient radiology list.'),
+        ('04.11.2026', 'TVIP01029272', 'ROSINE CHANTAL KENGMO', 'US PREGNANT', 390, 'Nov 2026 Out-patient radiology list.'),
+        ('04.11.2026', 'TVIP01029310', 'NISHA MANGAR DEEPAK MANGAR', 'US PREGNANT', 290, 'Nov 2026 Out-patient radiology list.'),
+        ('04.11.2026', 'TVIP01029355', 'MUHAMMAD SAIFULLAH MUHAMMAD ANWAR', 'LS, TIBIA (2)', 144, 'Nov 2026 Out-patient radiology list.'),
+        ('06.11.2026', 'TVIP01029572', 'FATHIMATH SHEJIYA UKKAMBATTY', 'US PREGNANT', 290, 'Nov 2026 Out-patient radiology list.'),
+        ('05.11.2026', 'TVIP01029401', 'JINALYN BITANA BENITO', 'US PREGNANT', 263, 'Nov 2026 Out-patient radiology list.'),
+        ('07.11.2026', 'TVIP01029677', 'BLESSING EMMANSON UMOREN', 'US PREGNANT', 390, 'Nov 2026 Out-patient radiology list.'),
+        ('11.11.2026', 'TVIP01026493', 'YEASMIN AKTER MD SOFIULLA', 'US PREGNANT', 380, 'Nov 2026 Out-patient radiology list.'),
+        ('12.11.2026', 'TVIP01019287', 'AISHA SARWAR KHAN SARWAR KHAN', 'US PREGNANT', 390, 'Nov 2026 Out-patient radiology list.'),
+        ('14.11.2026', 'TVIP01023036', 'RANJANA MAJHI', 'US PREGNANT', 390, 'Nov 2026 Out-patient radiology list.'),
+        ('15.11.2026', 'TVIP01030775', 'SANDRA CHIRAKKAL RAMACHANDRAN', 'US PREGNANT', 290, 'Nov 2026 Out-patient radiology list.'),
+        ('16.11.2026', 'TVIP01030818', 'HONORINE BOH', 'US PREGNANT', 390, 'Nov 2026 Out-patient radiology list.'),
+        ('16.11.2026', 'TVIP01030800', 'AHED AYHAM KIWAN', 'US B BREAST (2)', 400, 'Nov 2026 Out-patient radiology list.'),
+        ('18.11.2026', 'TVIP01031118', 'SARRA CRIS ROMERO', 'US PREGNANT', 260, 'Nov 2026 Out-patient radiology list.'),
+        ('18.11.2026', 'TVIP01031136', 'SAJA TIAWE BAHBOH', 'US PREGNANT', 390, 'Nov 2026 Out-patient radiology list.'),
+        ('19.11.2026', 'TVIP01031287', 'LINU CHACKO JOSEPH CHACKO', 'US PREGNANT', 290, 'Nov 2026 Out-patient radiology list.'),
+        ('19.11.2026', 'TVIP01028414', 'NASIHA SAFRIN MOHAMED NASAR MOHAMED', 'US PREGNANT', 390, 'Nov 2026 Out-patient radiology list.'),
+        ('20.11.2026', 'TVIP01031391', 'FATHIMA LADEEDA PATTUKUTH AKBAR ALI PATTUKUTH', 'US PREGNANT', 263, 'Nov 2026 Out-patient radiology list.'),
+        ('21.11.2026', 'TVIP01031542', 'ZAIB UL NISA FIDA HUSSAIN', 'US PREGNANT', 290, 'Nov 2026 Out-patient radiology list.'),
+        ('22.11.2026', 'TVIP01031588', 'JASPREET KAUR SANTOKH SINGH', 'US PREGNANT', 263, 'Nov 2026 Out-patient radiology list.'),
+        ('27.11.2026', 'TVIP01025358', 'HADYA AHMED HASSAN MOHAMED', 'US PREGNANT', 388, "Nov 2026 Out-patient radiology list. Name cut off in source ('HADYA AHMED HAS'); full name from her Oct-2026 record (same file no.)."),
+        ('28.11.2026', 'TVIP01032266', 'LAIBA RAHEEM EHSAN UL HAQ', 'US PREGNANT', 290, 'Nov 2026 Out-patient radiology list.'),
+        ('30.11.2026', 'TVIP01018885', 'SEMEENA VARAMBANALUKKAL MUSTAFA', 'US PREGNANT', 310, 'Nov 2026 Out-patient radiology list.'),
+    ],
 }
 BLANK_ROWS = 5
 
@@ -367,7 +407,7 @@ def main(path):
             ws[f"E{r}"] = exam
             ws[f"F{r}"] = amt
             if note:
-                ws[f"B{r}" if "31.12" in d else f"D{r}"].comment = Comment(note[0], "Claude")
+                ws[f"B{r}" if d.startswith("31.12") else f"D{r}"].comment = Comment(note[0], "Claude")
 
         put(ws, f"D{cnt}", T[f"D{TC}"], "Total Referrals Count")
         put(ws, f"E{cnt}", T[f"E{TC}"], f"=COUNTA(C{first}:C{lastr})")
