@@ -1,5 +1,13 @@
 # Patient report repo — rules
 
+## Purpose of the workbook (user, 9 Dec 2026) - read first
+- The workbook is printed and shown to MANAGEMENT to present the patients Muhammed Faiz brought
+  (visits, referrals, and their bills). It is NOT an accounting/revenue document.
+- So the printout must stay clean: no internal working labels such as "estimate", "real", "fake"
+  or "validation" anywhere in the workbook or PDF.
+- The average-price fills of 9 Dec 2026 (2 radiology, 2 physio) were for those cases only. They are
+  NOT an automatic rule for upcoming data: for new rows without a bill, ask the user first.
+
 ## Global rule: design system
 Every Excel workbook/sheet created or edited in this repo (and every PDF exported from one)
 MUST follow `DESIGN_SYSTEM.md`, whose source of truth is the `MUHAMMED DATA - OCT 2026` workbook
@@ -65,7 +73,7 @@ style (zebra banding, text dates, portrait pages).
   similar, extra doctors add invoices, follow-ups often have none, radiology prices vary slightly;
   physio amounts change with the body part treated.
 
-- User permission (9 Dec 2026), RADIOLOGY ONLY: a radiology scan with no bill may be filled with the
+- User permission (9 Dec 2026, used for the listed cases only - ask again for new data), RADIOLOGY ONLY: a radiology scan with no bill may be filled with the
   AVERAGE price of the same service on file (prices differ only slightly). Freeze the value in
   `scripts/add_radiology_estimates.py`, do NOT put any "estimate" note on the cell (user does
   not want it in the workbook; the list in the script is the record), and replace the value
