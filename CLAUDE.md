@@ -68,7 +68,8 @@ style (zebra banding, text dates, portrait pages).
 - User permission (9 Dec 2026), RADIOLOGY ONLY: a radiology scan with no bill may be filled with the
   AVERAGE price of the same service on file (prices differ only slightly). Freeze the value in
   `scripts/add_radiology_estimates.py`, mark the cell note "ESTIMATE", tell the user, and replace it
-  when the real bill arrives. Never for patient visits/consultations.
+  when the real bill arrives. Extended the same day to PHYSIO-ONLY visits (average of billed
+  physio-only visits). Never for other visits/consultations.
 
 ## Naming rule
 - If a patient's full name is not clear or not complete in the source (cut off, partly hidden,
