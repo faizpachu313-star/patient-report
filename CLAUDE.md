@@ -8,6 +8,10 @@
 - The average-price fills of 9 Dec 2026 (2 radiology, 2 physio) were for those cases only. They are
   NOT an automatic rule for upcoming data: for new rows without a bill, ask the user first.
 
+- Part A (Nov 2025 - Jun 2026) PATIENT VISIT bill amounts stay BLANK on purpose (old software, no
+  data); this is accepted by the user. Do not ask for or fill them. Part A radiology amounts are kept.
+- The user accepted the 4 average fills (2 radiology, 2 physio) out of 1,100+ patients.
+
 ## Global rule: design system
 Every Excel workbook/sheet created or edited in this repo (and every PDF exported from one)
 MUST follow `DESIGN_SYSTEM.md`, whose source of truth is the `MUHAMMED DATA - OCT 2026` workbook
