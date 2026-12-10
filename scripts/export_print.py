@@ -20,7 +20,11 @@ from openpyxl.cell.cell import MergedCell  # noqa: F401
 COUNT_LABELS = ("TOTAL PATIENTS (VISITS)", "COMBINED TOTAL PATIENTS", "Total Referrals Count")
 
 
-REPORT_TITLE = "PATIENT REFERRAL REPORT"
+REPORT_TITLE = "MARKETING & BUSINESS DEVELOPMENT DATA"
+REPORT_SUBTITLE = "ONE YEAR PATIENT REPORT"
+# Owner block, as written on the user's own proposal cover (10 Dec 2026).
+OWNER_NAME = "Muhammed Faize K R"
+OWNER_TITLE = "Marketing and Business Development Department"
 # Fill these once the user gives the exact hospital name and logo file (never guessed).
 # The logo lockup already carries the name "Truelife Speciality Hospital" (user, 10 Dec 2026),
 # so the separate name line stays empty to avoid printing the name twice.
@@ -72,11 +76,17 @@ def add_cover(wb, months):
     if HOSPITAL_NAME:
         _bar(ws, r, HOSPITAL_NAME.upper(), ds.WHITE, 24, ds.NAVY, 48); r += 1
         ws.row_dimensions[r].height = 24; r += 1
-    _bar(ws, r, REPORT_TITLE, ds.NAVY, 32, ds.WHITE, 70); r += 1
+    _bar(ws, r, REPORT_TITLE, ds.NAVY, 30, ds.WHITE, 66); r += 1
+    _bar(ws, r, REPORT_SUBTITLE, ds.HEADER_BLUE, 16, ds.WHITE, 32); r += 1
     _bar(ws, r, "", ds.TEAL, 1, ds.WHITE, ds.ROW_H["spacer"]); r += 1
     first, last = months[0], months[-1]
     years = f"{first.strftime('%B %Y')}  -  {last.strftime('%B %Y')}".upper()
     _bar(ws, r, years, ds.YELLOW, 20, ds.NAVY, 46); r += 1
+    ws.row_dimensions[r].height = 40; r += 1
+    _bar(ws, r, "Prepared by", ds.WHITE, 12, "FF595959", 20); r += 1
+    _bar(ws, r, OWNER_NAME, ds.WHITE, 18, ds.NAVY, 30); r += 1
+    _bar(ws, r, OWNER_TITLE, ds.WHITE, 13, ds.HEADER_BLUE, 22)
+    ws[f"A{r}"].font = ds.font(13, False, ds.HEADER_BLUE)
     return ws
 
 
