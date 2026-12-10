@@ -22,8 +22,10 @@ COUNT_LABELS = ("TOTAL PATIENTS (VISITS)", "COMBINED TOTAL PATIENTS", "Total Ref
 
 REPORT_TITLE = "PATIENT REFERRAL REPORT"
 # Fill these once the user gives the exact hospital name and logo file (never guessed).
+# The logo lockup already carries the name "Truelife Speciality Hospital" (user, 10 Dec 2026),
+# so the separate name line stays empty to avoid printing the name twice.
 HOSPITAL_NAME = ""
-HOSPITAL_LOGO = ""  # path to a PNG/JPG in the repo, e.g. "assets/hospital_logo.png"
+HOSPITAL_LOGO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "truelife_logo.png")
 
 
 def _bar(ws, r, text, rgb, size, color, height):
@@ -53,8 +55,8 @@ def add_cover(wb, months):
     if HOSPITAL_LOGO:
         from openpyxl.drawing.image import Image
         img = Image(HOSPITAL_LOGO)
-        scale = 130 / img.height
-        img.height, img.width = 130, img.width * scale
+        scale = 140 / img.height
+        img.height, img.width = 140, int(img.width * scale)
         # centre the logo over the page width (column widths in px ~ 7 * chars)
         total_px = sum(w * 7 + 5 for w in ds.COL_WIDTHS.values())
         from openpyxl.drawing.spreadsheet_drawing import OneCellAnchor, AnchorMarker
@@ -64,7 +66,7 @@ def add_cover(wb, months):
         img.anchor = OneCellAnchor(_from=AnchorMarker(col=0, row=0, colOff=pixels_to_EMU(off)),
                                    ext=XDRPositiveSize2D(pixels_to_EMU(img.width), pixels_to_EMU(img.height)))
         ws.add_image(img)
-        for _ in range(6):
+        for _ in range(9):
             ws.row_dimensions[r].height = 18
             r += 1
     if HOSPITAL_NAME:
