@@ -24,7 +24,7 @@ REPORT_TITLE = "MARKETING & BUSINESS DEVELOPMENT DATA"
 REPORT_SUBTITLE = "ONE YEAR PATIENT REPORT"
 # Owner block, as written on the user's own proposal cover (10 Dec 2026).
 OWNER_NAME = "Muhammed Faize K R"
-OWNER_TITLE = "Marketing and Business Development Department"
+OWNER_TITLE = "Marketing and Business Development Officer"
 # Fill these once the user gives the exact hospital name and logo file (never guessed).
 # The logo lockup already carries the name "Truelife Speciality Hospital" (user, 10 Dec 2026),
 # so the separate name line stays empty to avoid printing the name twice.
