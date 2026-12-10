@@ -21,83 +21,60 @@ COUNT_LABELS = ("TOTAL PATIENTS (VISITS)", "COMBINED TOTAL PATIENTS", "Total Ref
 
 
 REPORT_TITLE = "PATIENT REFERRAL REPORT"
-REPORT_SUBTITLE = "Patient Visits and Radiology Referrals"
-REPORT_BY = "MUHAMMED FAIZ"
+# Fill these once the user gives the exact hospital name and logo file (never guessed).
+HOSPITAL_NAME = ""
+HOSPITAL_LOGO = ""  # path to a PNG/JPG in the repo, e.g. "assets/hospital_logo.png"
 
 
-def _merge(ws, r, text, style, height, size=None, color=None, h="center"):
+def _bar(ws, r, text, rgb, size, color, height):
     ws.merge_cells(f"A{r}:F{r}")
+    for col in "ABCDEF":
+        c = ws[f"{col}{r}"]
+        c.fill = ds.fill(rgb)
     c = ws[f"A{r}"]
     c.value = text
-    for col in "ABCDEF":
-        style(ws[f"{col}{r}"])
-    if size:
-        c.font = ds.font(size, True, color)
-    c.alignment = Alignment(horizontal=h, vertical="center", wrap_text=True)
+    c.font = ds.font(size, True, color)
+    c.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
     ws.row_dimensions[r].height = height
 
 
-def _plain(c):
-    c.font, c.border = ds.font(12), ds.BORDER
-
-
 def add_cover(wb, months):
-    """First page: report headline, period, prepared by, contents. No counts or amounts."""
+    """First page: hospital logo + name, report headline and years only."""
     ws = wb.create_sheet("Cover", 0)
     for col, w in ds.COL_WIDTHS.items():
         ws.column_dimensions[col].width = w
     ds.apply_page_setup(ws, print_titles=False)
     ws.oddFooter.center.text = ""
-    ws.page_setup.fitToHeight = 1  # cover is always one page
-    first, last = months[0], months[-1]
-    period = f"{first.strftime('%B %Y')}  -  {last.strftime('%B %Y')}"
+    ws.page_setup.fitToHeight = 1
+    ws.print_options.verticalCentered = True
+    ws.sheet_view.showGridLines = False
 
     r = 1
-    for _ in range(2):
-        ws.row_dimensions[r].height = 24
-        r += 1
-    _merge(ws, r, REPORT_TITLE, ds.style_title, 54, size=26, color=ds.WHITE); r += 1
-    _merge(ws, r, REPORT_SUBTITLE.upper(), lambda c: (setattr(c, "fill", ds.fill(ds.HEADER_BLUE)), setattr(c, "border", ds.BORDER)), 36, size=16, color=ds.WHITE); r += 1
-    _merge(ws, r, "", ds.style_spacer, ds.ROW_H["spacer"]); r += 1
-    ws.row_dimensions[r].height = 18; r += 1
-    _merge(ws, r, f"PERIOD :  {period.upper()}", lambda c: (setattr(c, "fill", ds.fill(ds.YELLOW)), setattr(c, "border", ds.BORDER)), 34, size=16, color=ds.NAVY); r += 1
-    ws.row_dimensions[r].height = 18; r += 1
-    for label, value in (("Patients brought by", REPORT_BY),
-                         ("Prepared for", "MANAGEMENT"),
-                         ("Report date", date.today())):
-        ws.merge_cells(f"A{r}:C{r}"); ws.merge_cells(f"D{r}:F{r}")
-        for col in "ABCDEF":
-            _plain(ws[f"{col}{r}"])
-        ws[f"A{r}"].value = label
-        ws[f"A{r}"].font = ds.font(13, True, ds.WHITE)
-        for col in "ABC":
-            ws[f"{col}{r}"].fill = ds.fill(ds.HEADER_BLUE)
-        ws[f"A{r}"].alignment = Alignment(horizontal="center", vertical="center")
-        v = ws[f"D{r}"]
-        v.value = value
-        v.font = ds.font(14, True, ds.NAVY)
-        v.alignment = Alignment(horizontal="left", vertical="center", indent=2)
-        if isinstance(value, date):
-            v.number_format = ds.DATE_FMT
-        ws.row_dimensions[r].height = 30
-        r += 1
-    ws.row_dimensions[r].height = 24; r += 1
-    _merge(ws, r, "CONTENTS", ds.style_title, ds.ROW_H["title"]); r += 1
-    for col, text in zip("ABCDEF", ("Sl No", "Month", "", "Section", "", "")):
-        ds.style_header(ws[f"{col}{r}"])
-    ws.merge_cells(f"B{r}:C{r}"); ws.merge_cells(f"D{r}:F{r}")
-    ws[f"A{r}"].value, ws[f"B{r}"].value, ws[f"D{r}"].value = "Sl No", "Month", "Sections"
-    ws.row_dimensions[r].height = ds.ROW_H["header"]; r += 1
-    for i, m in enumerate(months, 1):
-        ws.merge_cells(f"B{r}:C{r}"); ws.merge_cells(f"D{r}:F{r}")
-        for col in "ABCDEF":
-            ds.style_data(ws[f"{col}{r}"], "A")
-        ws[f"A{r}"].value = i
-        ws[f"B{r}"].value = m.strftime("%B %Y")
-        ws[f"D{r}"].value = "Patient Visits  |  Radiology Referrals (Out Patients)  |  Bill Amounts (AED)"
-        ws.row_dimensions[r].height = ds.ROW_H["data"]
-        r += 1
-    ws.sheet_view.showGridLines = False
+    if HOSPITAL_LOGO:
+        from openpyxl.drawing.image import Image
+        img = Image(HOSPITAL_LOGO)
+        scale = 130 / img.height
+        img.height, img.width = 130, img.width * scale
+        # centre the logo over the page width (column widths in px ~ 7 * chars)
+        total_px = sum(w * 7 + 5 for w in ds.COL_WIDTHS.values())
+        from openpyxl.drawing.spreadsheet_drawing import OneCellAnchor, AnchorMarker
+        from openpyxl.drawing.xdr import XDRPositiveSize2D
+        from openpyxl.utils.units import pixels_to_EMU
+        off = int((total_px - img.width) / 2)
+        img.anchor = OneCellAnchor(_from=AnchorMarker(col=0, row=0, colOff=pixels_to_EMU(off)),
+                                   ext=XDRPositiveSize2D(pixels_to_EMU(img.width), pixels_to_EMU(img.height)))
+        ws.add_image(img)
+        for _ in range(6):
+            ws.row_dimensions[r].height = 18
+            r += 1
+    if HOSPITAL_NAME:
+        _bar(ws, r, HOSPITAL_NAME.upper(), ds.WHITE, 24, ds.NAVY, 48); r += 1
+        ws.row_dimensions[r].height = 24; r += 1
+    _bar(ws, r, REPORT_TITLE, ds.NAVY, 32, ds.WHITE, 70); r += 1
+    _bar(ws, r, "", ds.TEAL, 1, ds.WHITE, ds.ROW_H["spacer"]); r += 1
+    first, last = months[0], months[-1]
+    years = f"{first.strftime('%B %Y')}  -  {last.strftime('%B %Y')}".upper()
+    _bar(ws, r, years, ds.YELLOW, 20, ds.NAVY, 46); r += 1
     return ws
 
 
